@@ -47,18 +47,18 @@ export OPENAI_API_KEY="your-api-key"
 ## ▶️ Running the CLI Agent
 
 ### Direct Prompt
-![CLI Screenshot](./screenshots/cli.png)
 ```
 deno run --allow-env --allow-read --allow-write main.ts "Hello"
 ```
 
 ### Interactive Mode
-![Web UI Screenshot](./screenshots/ui.png)
 ```
 deno run --allow-env --allow-read --allow-write main.ts
 ```
 
 ---
+
+![CLI Screenshot](./screenshots/cli.png)
 
 ## 🌐 Running the Web UI
 
@@ -78,6 +78,8 @@ http://localhost:8000
 - View streamed AI response
 
 ---
+
+![Web UI Screenshot](./screenshots/ui.png)
 
 ## 🖼️ Web UI Layout
 
