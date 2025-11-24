@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zypher Web UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Zypher Web UI</h1>
+
+    <div class="block">
+      <label for="prompt">Your Prompt</label>
+      <textarea id="prompt" placeholder="Type your question..."></textarea>
+    </div>
+
+    <button id="askBtn">Ask Zypher</button>
+
+    <div class="block">
+      <label>AI Response</label>
+      <pre id="response"></pre>
+    </div>
+  </div>
+
+<script>
+  document.getElementById("askBtn").onclick = async () => {
+    const prompt = document.getElementById("prompt").value.trim();
+    if (!prompt) { alert("Enter a prompt"); return; }
+
+    document.getElementById("response").textContent = "Loading...";
+
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+
+    const data = await res.json();
+    document.getElementById("response").textContent = data.answer;
+  };
+</script>
+
+</body>
+</html>
